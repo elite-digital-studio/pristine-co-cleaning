@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Elite Clean Co. is a fictional portfolio demo: no real bookings, payments, contact details, testimonials or personal-data fields; keep the demo banner in the shared layout.
+- Quote pricing lives only in src/lib/quote.ts (tested in src/test/quote.test.ts) so pages and copy share one source of truth.
+- Shared header/footer live in src/components/site/SiteLayout.tsx, wrapped around <Outlet /> in __root.tsx.
