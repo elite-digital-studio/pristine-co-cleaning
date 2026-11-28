@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Leaf, CalendarCheck, Calculator, ArrowRight, Sparkles, Clock } from "lucide-react";
 import { meta } from "@/components/site/SiteLayout";
+import { TrustSection } from "@/components/site/TrustSection";
+import { calculateQuote, formatCAD, TAX_LABEL } from "@/lib/quote";
 import { SERVICES } from "@/components/site/services-data";
 
 export const Route = createFileRoute("/")({
@@ -15,6 +17,8 @@ const VALUES = [
   { icon: Clock, title: "Flexible visits", text: "One-time, weekly, every two weeks or monthly — with sample discounts." },
 ];
 
+const homeQuote = calculateQuote({ bedrooms: 2, bathrooms: 1, service: "standard", frequency: "once", extras: [] });
+
 function Index() {
   return (
     <>
@@ -22,7 +26,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-primary">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Portfolio concept · Canada
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Portfolio concept · Alberta
             </span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.05] text-brand-deep sm:text-6xl">
               A spotless home, <em className="text-primary">priced in plain sight.</em>
@@ -42,9 +46,9 @@ function Index() {
           <div className="relative" aria-hidden="true">
             <div className="rounded-3xl border border-border bg-card p-6 shadow-soft">
               <p className="text-sm font-semibold text-muted-foreground">Sample quote</p>
-              <p className="mt-1 font-display text-4xl font-semibold text-brand-deep">$190.97 <span className="text-base font-sans font-medium text-muted-foreground">CAD</span></p>
+              <p className="mt-1 font-display text-4xl font-semibold text-brand-deep">{formatCAD(homeQuote.total)} <span className="text-base font-sans font-medium text-muted-foreground">CAD</span></p>
               <ul className="mt-5 space-y-2 text-sm">
-                {[["Base visit fee", "$89.00"], ["2 bedrooms × $25", "$50.00"], ["1 bathroom × $30", "$30.00"], ["HST (13%)", "$21.97"]].map(([a, b]) => (
+                {[...homeQuote.lines.map((line) => [line.label, formatCAD(line.amount)]), ["Subtotal", formatCAD(homeQuote.subtotal)], [TAX_LABEL, formatCAD(homeQuote.tax)]].map(([a, b]) => (
                   <li key={a} className="flex justify-between border-b border-border pb-2 last:border-0"><span className="text-muted-foreground">{a}</span><span className="font-semibold">{b}</span></li>
                 ))}
               </ul>
@@ -57,8 +61,10 @@ function Index() {
         </div>
       </section>
 
+      <TrustSection />
+
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" aria-labelledby="values">
-        <h2 id="values" className="text-3xl font-semibold text-brand-deep sm:text-4xl">Why this concept works</h2>
+        <h2 id="values" className="text-3xl font-semibold text-brand-deep sm:text-4xl">Why homeowners choose Elite Clean</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
             <div key={v.title} className="rounded-2xl border border-border bg-card p-6">
@@ -81,7 +87,7 @@ function Index() {
               <div key={s.id} className="flex flex-col rounded-2xl border border-border bg-card p-6">
                 <h3 className="text-xl font-semibold">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{s.desc}</p>
-                <p className="mt-6 text-sm text-muted-foreground">From <span className="font-display text-2xl font-semibold text-brand-deep">${s.from}</span> CAD sample, before tax</p>
+                <p className="mt-6 text-sm text-muted-foreground">From <span className="font-display text-2xl font-semibold text-brand-deep">${s.from}</span> CAD, before tax</p>
               </div>
             ))}
           </div>
@@ -91,8 +97,8 @@ function Index() {
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="rounded-3xl bg-brand-deep px-6 py-12 text-center text-primary-foreground sm:px-12">
           <h2 className="text-3xl font-semibold sm:text-4xl">See how the booking flow feels</h2>
-          <p className="mx-auto mt-3 max-w-xl opacity-80">Pick a date and time in the scheduling demo. You'll get a demo confirmation — no account, no payment, no personal details.</p>
-          <Link to="/schedule" className="mt-8 inline-flex rounded-full bg-primary-foreground px-6 py-3 font-semibold text-brand-deep transition hover:opacity-90">Open scheduling demo</Link>
+          <p className="mx-auto mt-3 max-w-xl opacity-80">Pick a date and time in the scheduling demo. You'll get a demo confirmation — no account, no payment, and no details sent or stored.</p>
+          <Link to="/schedule" search={{ service: "standard", frequency: "once", bedrooms: 2, bathrooms: 1, extras: [] }} className="mt-8 inline-flex rounded-full bg-primary-foreground px-6 py-3 font-semibold text-brand-deep transition hover:opacity-90">Open scheduling demo</Link>
         </div>
       </section>
     </>

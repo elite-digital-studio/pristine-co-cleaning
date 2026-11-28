@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { BASE_FEE, PER_BEDROOM, PER_BATHROOM, GST_RATE, FREQUENCIES, SERVICE_TYPES } from "@/lib/quote";
 import { meta, PageHeader } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/faq")({
@@ -9,11 +10,11 @@ export const Route = createFileRoute("/faq")({
 
 const FAQS = [
   ["Is Elite Clean Co. a real company?", "No. It's a fictional brand created by Elite Digital Studio to demonstrate website design and interaction. There are no cleaners, locations or customers."],
-  ["Are the prices real?", "They are sample CAD rates chosen to illustrate transparent pricing: a $89 base visit fee, $25 per bedroom, $30 per bathroom, multipliers for deep (×1.6) and move-out (×1.9) cleans, and 13% HST shown as an example."],
-  ["How do recurring discounts work in the calculator?", "Monthly saves 5%, every two weeks saves 10% and weekly saves 15%. Discounts apply to the cleaning portion only, not add-ons."],
+  ["Are the prices real?", `They are sample CAD rates chosen to illustrate transparent pricing: a $${BASE_FEE} base visit fee, $${PER_BEDROOM} per bedroom, $${PER_BATHROOM} per bathroom, multipliers for deep (×${SERVICE_TYPES.deep.multiplier}) and move-out (×${SERVICE_TYPES.move.multiplier}) cleans, and Alberta GST of ${GST_RATE * 100}%.`],
+  ["How do recurring discounts work in the calculator?", `Monthly saves ${FREQUENCIES.monthly.discount * 100}%, every two weeks saves ${FREQUENCIES.biweekly.discount * 100}% and weekly saves ${FREQUENCIES.weekly.discount * 100}%. Discounts apply to the cleaning portion only, not add-ons.`],
   ["Does the scheduling demo book anything?", "No. Choosing a slot and confirming only shows a demo confirmation in your browser. Nothing is sent, stored or charged."],
-  ["Do you collect any personal information?", "No. The demo never asks for your name, email, phone or address, and nothing you enter leaves your browser."],
-  ["Can I contact Elite Clean Co.?", "There's no contact information because the business doesn't exist. To discuss the design itself, reach out to Elite Digital Studio through its own channels."],
+  ["Do you collect any personal information?", "No information is sent or stored. The details fields are only held temporarily in this page while you try the demo and are cleared on confirmation, reset or leaving the page. Please use made-up details."],
+  ["Can I contact Elite Clean Co.?", "The displayed (403) 555-0142 number is fictional, not a working business contact. Sample testimonials, trust badges and the guarantee are illustrative, not real reviews or credentials."],
 ] as const;
 
 function Faq() {

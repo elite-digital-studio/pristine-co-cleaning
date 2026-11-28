@@ -1,25 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { QuoteSummary } from "@/components/site/QuoteSummary";
+import { normalizeQuoteSearch, scheduleSearchValidator, schedulingSchema } from "@/lib/schedule";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { meta, PageHeader } from "@/components/site/SiteLayout";
-import { SERVICE_TYPES, type ServiceType } from "@/lib/quote";
+import { calculateQuote, formatCAD, SERVICE_TYPES, type ServiceType } from "@/lib/quote";
 
 export const Route = createFileRoute("/schedule")({
-  head: () => meta("Scheduling demo — Elite Clean Co. (concept)", "Try a demo booking flow: pick a service, date and time. Nothing is booked and no personal data is collected."),
+  head: () => meta("Scheduling demo — Elite Clean Co. (concept)", "Try a demo booking flow: pick a service, date and time. Nothing is booked and no details are sent or stored."),
+  validateSearch: scheduleSearchValidator,
   component: Schedule,
 });
 
 const TIMES = ["8:00 AM", "10:30 AM", "1:00 PM", "3:30 PM"] as const;
 
-const schema = z.object({
-  service: z.enum(["standard", "deep", "move"], { message: "Choose a service." }),
-  date: z.string().min(1, "Choose a date."),
-  time: z.string().min(1, "Choose a time."),
-  notes: z.string().trim().max(200, "Keep notes under 200 characters.").optional(),
-  ack: z.literal(true, { message: "Please confirm you understand this is a demo." }),
-});
-type Errors = Partial<Record<"service" | "date" | "time" | "notes" | "ack", string>>;
+type Details = { name: string; phone: string; address: string; postalCode: string };
+const EMPTY_DETAILS: Details = { name: "", phone: "", address: "", postalCode: "" };
+type Errors = Partial<Record<"service" | "date" | "time" | "notes" | "ack" | keyof Details, string>>;
+const DETAIL_FIELDS = [
+  { key: "name", label: "Name", type: "text", placeholder: "Demo Guest" },
+  { key: "phone", label: "Phone", type: "tel", placeholder: "(403) 555-0142" },
+  { key: "address", label: "Address", type: "text", placeholder: "123 Example Street" },
+  { key: "postalCode", label: "Postal code", type: "text", placeholder: "T2P 1J9" },
+] as const;
 
 interface Day { iso: string; weekday: string; label: string }
 
@@ -41,11 +46,16 @@ function nextDays(): Day[] {
 const pill = "cursor-pointer rounded-xl border border-input bg-card px-3 py-3 text-center text-sm font-medium transition has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:checked]:text-primary has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring";
 
 function Schedule() {
+  const search = Route.useSearch();
+  const selectedQuote = normalizeQuoteSearch(search);
   const [days, setDays] = useState<Day[]>([]);
-  const [service, setService] = useState<ServiceType | "">("");
+  const [service, setService] = useState<ServiceType>(selectedQuote.service);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [notes, setNotes] = useState("");
+  const [details, setDetails] = useState<Details>({ ...EMPTY_DETAILS });
+  const quoteInput = { ...selectedQuote, service };
+  const quote = calculateQuote(quoteInput);
   const [ack, setAck] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState<{ ref: string; day: Day } | null>(null);
@@ -53,11 +63,12 @@ function Schedule() {
   const doneRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => setDays(nextDays()), []);
+  useEffect(() => { setService(normalizeQuoteSearch(search).service); }, [search]);
   useEffect(() => { if (done) doneRef.current?.focus(); }, [done]);
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    const r = schema.safeParse({ service: service || undefined, date, time, notes: notes || undefined, ack });
+    const r = schedulingSchema.safeParse({ service, date, time, notes, ack, ...details });
     if (!r.success) {
       const errs: Errors = {};
       for (const issue of r.error.issues) {
@@ -71,11 +82,13 @@ function Schedule() {
     setErrors({});
     const day = days.find((d) => d.iso === date);
     if (!day) return;
+    setDetails({ ...EMPTY_DETAILS });
+    setNotes("");
     setDone({ ref: `DEMO-${Math.random().toString(36).slice(2, 7).toUpperCase()}`, day });
   }
 
   function reset() {
-    setService(""); setDate(""); setTime(""); setNotes(""); setAck(false); setDone(null);
+    setService(selectedQuote.service); setDate(""); setTime(""); setNotes(""); setDetails({ ...EMPTY_DETAILS }); setAck(false); setErrors({}); setDone(null);
   }
 
   if (done && service) {
@@ -90,10 +103,11 @@ function Schedule() {
               <dt className="text-muted-foreground">Reference</dt><dd className="font-semibold">{done.ref}</dd>
               <dt className="text-muted-foreground">Service</dt><dd className="font-semibold">{SERVICE_TYPES[service].label}</dd>
               <dt className="text-muted-foreground">When</dt><dd className="font-semibold">{done.day.weekday}, {done.day.label} at {time}</dd>
+              <dt className="text-muted-foreground">Quoted total</dt><dd data-testid="confirmation-total" className="font-semibold">{formatCAD(quote.total)} CAD</dd>
             </dl>
             <p className="mt-6 rounded-xl bg-secondary p-3 text-xs text-secondary-foreground">Fictional demo by Elite Digital Studio. No booking, payment or data was sent or stored.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <button type="button" onClick={reset} className="rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Start another demo</button>
+              <Button type="button" onClick={reset} className="rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90">Start another demo</Button>
               <Link to="/" className="rounded-full border border-input px-5 py-2.5 font-semibold hover:bg-secondary">Back to home</Link>
             </div>
           </div>
@@ -105,8 +119,9 @@ function Schedule() {
   const errList = Object.entries(errors);
   return (
     <>
-      <PageHeader eyebrow="Scheduling demo" title="Pick a time that suits you" intro="Choose a service, date and arrival window. No name, email, phone or address is needed — this is a demo." />
-      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <PageHeader eyebrow="Scheduling demo" title="Pick a time that suits you" intro="Try a visit with made-up details. Nothing is booked, charged, sent or stored." />
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="order-first lg:order-last lg:sticky lg:top-24 lg:self-start"><QuoteSummary input={quoteInput} /></div>
         <form noValidate onSubmit={submit} className="space-y-8" aria-label="Scheduling demo">
           {errList.length > 0 && (
             <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-xl border border-destructive bg-card p-4 text-sm text-destructive">
@@ -146,18 +161,32 @@ function Schedule() {
           </fieldset>
           <div>
             <label htmlFor="notes" className="mb-2 block text-lg font-semibold text-brand-deep">4. Notes for the team <span className="text-sm font-normal text-muted-foreground">(optional)</span></label>
-            <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={250} rows={3} aria-invalid={!!errors.notes} aria-describedby="notes-hint" placeholder="e.g. Focus on the kitchen" className="w-full rounded-xl border border-input bg-card p-3 text-sm focus:outline-hidden focus:ring-3 focus:ring-ring" />
+            <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={250} rows={3} aria-invalid={!!errors.notes} aria-describedby={errors.notes ? "notes-hint e-notes" : "notes-hint"} placeholder="e.g. Focus on the kitchen" className="w-full rounded-xl border border-input bg-card p-3 text-sm focus:outline-hidden focus:ring-3 focus:ring-ring" />
             <p id="notes-hint" className="mt-1 text-xs text-muted-foreground">Please don't enter personal details. {notes.length}/200</p>
-            {errors.notes && <p className="mt-1 text-sm text-destructive">{errors.notes}</p>}
+            {errors.notes && <p id="e-notes" className="mt-1 text-sm text-destructive">{errors.notes}</p>}
           </div>
+          <fieldset aria-describedby="details-note">
+            <legend className="mb-3 text-lg font-semibold text-brand-deep">5. Your details</legend>
+            <p id="details-note" className="mb-4 rounded-xl bg-secondary p-3 text-sm text-secondary-foreground">Use made-up details. In this demo, details are never sent or stored; they stay only in temporary page state and clear on confirmation or reset.</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {DETAIL_FIELDS.map(({ key, label, type, placeholder }) => <div key={key}>
+                <label htmlFor={`details-${key}`} className="mb-2 block text-sm font-semibold">{label}</label>
+                <Input id={`details-${key}`} type={type} autoComplete="off" required value={details[key]} placeholder={placeholder} onChange={(event) => setDetails((current) => ({ ...current, [key]: event.target.value }))} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `e-${key} details-note` : "details-note"} />
+                {errors[key] && <p id={`e-${key}`} className="mt-1 text-sm text-destructive">{errors[key]}</p>}
+              </div>)}
+            </div>
+          </fieldset>
           <div>
             <label className="flex items-start gap-3 text-sm">
-              <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} aria-invalid={!!errors.ack} className="mt-0.5 h-4 w-4 accent-primary" />
+              <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} aria-invalid={!!errors.ack} aria-describedby={errors.ack ? "e-ack" : undefined} className="mt-0.5 h-4 w-4 accent-primary" />
               I understand this is a fictional demo and nothing will be booked or charged.
             </label>
-            {errors.ack && <p className="mt-1 text-sm text-destructive">{errors.ack}</p>}
+            {errors.ack && <p id="e-ack" className="mt-1 text-sm text-destructive">{errors.ack}</p>}
           </div>
-          <button type="submit" className="w-full rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-soft hover:opacity-90 sm:w-auto">Confirm demo visit</button>
+          <div className="flex flex-wrap gap-3">
+          <Button type="submit" className="w-full rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-soft hover:opacity-90 sm:w-auto">Confirm demo visit</Button>
+          <Button type="button" variant="outline" onClick={reset} className="h-auto rounded-full px-6 py-3">Reset demo</Button>
+          </div>
         </form>
       </section>
     </>

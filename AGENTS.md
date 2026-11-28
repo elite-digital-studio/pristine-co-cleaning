@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Elite Clean Co. is a fictional portfolio demo: no real bookings, payments, contact details, testimonials or personal-data fields; keep the demo banner in the shared layout.
+- Scheduling details must remain in component state with no persistence, logging, URL serialization or submission; clear on confirmation/reset to keep the demo private.
 - Quote pricing lives only in src/lib/quote.ts (tested in src/test/quote.test.ts) so pages and copy share one source of truth.
 - Shared header/footer live in src/components/site/SiteLayout.tsx, wrapped around <Outlet /> in __root.tsx.
+- QuoteSummary renders calculator-derived totals on Quote and Schedule; both views must use the same pricing logic to prevent drift.
+- Schedule search params contain only non-personal quote options, normalized through src/lib/schedule.ts; details validation lives there separately to keep personal fields out of navigation.
+- TrustSection is shared by Home and Services with a compact mode so demo disclosures remain consistent.

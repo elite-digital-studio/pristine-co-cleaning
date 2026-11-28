@@ -2,7 +2,8 @@
 export const BASE_FEE = 89;
 export const PER_BEDROOM = 25;
 export const PER_BATHROOM = 30;
-export const HST_RATE = 0.13;
+export const GST_RATE = 0.05;
+export const TAX_LABEL = `GST (${GST_RATE * 100}%)`;
 
 export const SERVICE_TYPES = {
   standard: { label: "Standard clean", multiplier: 1 },
@@ -42,7 +43,7 @@ export interface QuoteResult { lines: QuoteLine[]; subtotal: number; tax: number
 const round = (n: number) => Math.round(n * 100) / 100;
 
 export function calculateQuote(input: QuoteInput): QuoteResult {
-  const bedrooms = Math.min(8, Math.max(0, Math.floor(input.bedrooms)));
+  const bedrooms = Math.min(8, Math.max(1, Math.floor(input.bedrooms)));
   const bathrooms = Math.min(6, Math.max(1, Math.floor(input.bathrooms)));
   const svc = SERVICE_TYPES[input.service];
   const freq = FREQUENCIES[input.frequency];
@@ -65,7 +66,7 @@ export function calculateQuote(input: QuoteInput): QuoteResult {
     lines.push({ label: `${freq.label} discount (−${freq.discount * 100}% on cleaning)`, amount: -round(cleaning * freq.discount) });
   }
   const subtotal = round(cleaning * (1 - freq.discount) + extras);
-  const tax = round(subtotal * HST_RATE);
+  const tax = round(subtotal * GST_RATE);
   return { lines, subtotal, tax, total: round(subtotal + tax) };
 }
 
