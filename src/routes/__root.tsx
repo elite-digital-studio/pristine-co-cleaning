@@ -84,12 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Pristine & Co. — Concept by Elite Digital Studio" },
       { name: "description", content: "A fictional premium cleaning company website, designed as a portfolio demo." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Elite Digital Studio" },
       { property: "og:title", content: "Pristine & Co. — Concept by Elite Digital Studio" },
       { property: "og:description", content: "A fictional premium cleaning company website, designed as a portfolio demo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
