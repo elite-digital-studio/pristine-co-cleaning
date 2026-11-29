@@ -6,7 +6,7 @@ import { calculateQuote, formatCAD, TAX_LABEL } from "@/lib/quote";
 import { SERVICES } from "@/components/site/services-data";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Elite Clean Co. — Premium home cleaning (concept)", "A fictional premium cleaning company with transparent sample pricing, an instant quote calculator and a scheduling demo."),
+  head: () => meta("Pristine & Co. — Premium home cleaning (concept)", "A fictional premium cleaning company with transparent sample pricing, an instant quote calculator and a scheduling demo."),
   component: Index,
 });
 
@@ -32,7 +32,7 @@ function Index() {
               A spotless home, <em className="text-primary">priced in plain sight.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Elite Clean Co. imagines premium residential cleaning with honest, itemized pricing and effortless scheduling.
+              Pristine & Co. imagines premium residential cleaning with honest, itemized pricing and effortless scheduling.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/quote" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-soft transition hover:opacity-90">
@@ -64,7 +64,7 @@ function Index() {
       <TrustSection />
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" aria-labelledby="values">
-        <h2 id="values" className="text-3xl font-semibold text-brand-deep sm:text-4xl">Why homeowners choose Elite Clean</h2>
+        <h2 id="values" className="text-3xl font-semibold text-brand-deep sm:text-4xl">Why homeowners choose Pristine & Co.</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
             <div key={v.title} className="rounded-2xl border border-border bg-card p-6">

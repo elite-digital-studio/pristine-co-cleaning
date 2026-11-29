@@ -18,7 +18,7 @@ export function Logo() {
       <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground" aria-hidden="true">
         <Sparkles className="h-5 w-5" />
       </span>
-      Elite Clean Co.
+      Pristine & Co.
     </span>
   );
 }
@@ -36,7 +36,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" aria-label="Elite Clean Co. home" onClick={() => setOpen(false)}><Logo /></Link>
+          <Link to="/" aria-label="Pristine & Co. home" onClick={() => setOpen(false)}><Logo /></Link>
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
@@ -78,7 +78,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="space-y-2">
             <Logo />
             <p className="max-w-md text-sm text-muted-foreground">
-              Elite Clean Co. is a fictional cleaning brand designed by Elite Digital Studio as a portfolio concept. The phone number, reviews, trust badges and guarantee are illustrative only; there are no real staff or customers.
+              Pristine & Co. is a fictional cleaning brand designed by Elite Digital Studio as a portfolio concept. The phone number, reviews, trust badges and guarantee are illustrative only; there are no real staff or customers.
             </p>
             <Button asChild variant="link" className="h-auto justify-start px-0"><a href="tel:+14035550142"><Phone aria-hidden="true" />(403) 555-0142 · Fictional number</a></Button>
           </div>

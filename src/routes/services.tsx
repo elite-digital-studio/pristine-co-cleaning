@@ -6,7 +6,7 @@ import { SERVICES } from "@/components/site/services-data";
 import { EXTRAS, formatCAD } from "@/lib/quote";
 
 export const Route = createFileRoute("/services")({
-  head: () => meta("Services — Elite Clean Co. (concept)", "Standard, deep and move-in/move-out cleaning tiers with published checklists and sample CAD prices."),
+  head: () => meta("Services — Pristine & Co. (concept)", "Standard, deep and move-in/move-out cleaning tiers with published checklists and sample CAD prices."),
   component: Services,
 });
 

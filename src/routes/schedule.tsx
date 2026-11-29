@@ -9,7 +9,7 @@ import { meta, PageHeader } from "@/components/site/SiteLayout";
 import { calculateQuote, formatCAD, SERVICE_TYPES, type ServiceType } from "@/lib/quote";
 
 export const Route = createFileRoute("/schedule")({
-  head: () => meta("Scheduling demo — Elite Clean Co. (concept)", "Try a demo booking flow: pick a service, date and time. Nothing is booked and no details are sent or stored."),
+  head: () => meta("Scheduling demo — Pristine & Co. (concept)", "Try a demo booking flow: pick a service, date and time. Nothing is booked and no details are sent or stored."),
   validateSearch: scheduleSearchValidator,
   component: Schedule,
 });

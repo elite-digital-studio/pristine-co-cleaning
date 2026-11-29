@@ -7,7 +7,7 @@ import { meta, PageHeader } from "@/components/site/SiteLayout";
 import { EXTRAS, FREQUENCIES, formatCAD, SERVICE_TYPES, type Extra, type Frequency, type ServiceType } from "@/lib/quote";
 
 export const Route = createFileRoute("/quote")({
-  head: () => meta("Quote calculator — Elite Clean Co. (concept)", "Build an itemized sample cleaning quote in CAD with transparent rates."),
+  head: () => meta("Quote calculator — Pristine & Co. (concept)", "Build an itemized sample cleaning quote in CAD with transparent rates."),
   component: Quote,
 });
 
