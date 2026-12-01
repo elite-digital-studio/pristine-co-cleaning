@@ -62,8 +62,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, serif;
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
   --color-success: var(--success);
@@ -78,29 +78,29 @@
 }
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.99 0.004 240);
-  --foreground: oklch(0.22 0.05 255);
+  --radius: 1rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.31736194 0.04925942 163.27900896);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 255);
+  --card-foreground: oklch(0.31736194 0.04925942 163.27900896);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 255);
-  --primary: oklch(0.52 0.18 255);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.025 240);
-  --secondary-foreground: oklch(0.3 0.08 255);
-  --muted: oklch(0.96 0.012 240);
-  --muted-foreground: oklch(0.48 0.04 255);
-  --accent: oklch(0.93 0.04 230);
-  --accent-foreground: oklch(0.3 0.1 255);
+  --popover-foreground: oklch(0.31736194 0.04925942 163.27900896);
+  --primary: oklch(0.53105641 0.07685269 161.58725261);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95798019 0.0132227 159.91406662);
+  --secondary-foreground: oklch(0.31736194 0.04925942 163.27900896);
+  --muted: oklch(0.95798019 0.0132227 159.91406662);
+  --muted-foreground: oklch(0.45 0.025 158);
+  --accent: oklch(0.95798019 0.0132227 159.91406662);
+  --accent-foreground: oklch(0.31736194 0.04925942 163.27900896);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.91 0.02 240);
-  --input: oklch(0.88 0.025 240);
-  --ring: oklch(0.6 0.16 250);
-  --brand-deep: oklch(0.26 0.09 258);
-  --brand-soft: oklch(0.97 0.02 230);
-  --success: oklch(0.55 0.13 160);
+  --border: oklch(0.84994696 0.0387805 159.76289741);
+  --input: oklch(0.65 0.06 155.8);
+  --ring: oklch(0.53105641 0.07685269 161.58725261);
+  --brand-deep: oklch(0.31736194 0.04925942 163.27900896);
+  --brand-soft: oklch(0.95798019 0.0132227 159.91406662);
+  --success: oklch(0.53105641 0.07685269 161.58725261);
   --shadow-soft: 0 20px 50px -24px color-mix(in oklab, var(--primary) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -163,9 +163,21 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @utility shadow-soft {
@@ -173,5 +185,61 @@
 }
 
 @utility bg-hero {
-  background: radial-gradient(60% 80% at 85% 10%, var(--accent) 0%, transparent 60%), linear-gradient(180deg, var(--brand-soft), var(--background));
+  background: var(--brand-soft);
+}
+@layer base {
+  button,
+  [data-slot="button"] {
+    border-radius: 999px;
+    min-height: 44px;
+  }
+  input,
+  select,
+  textarea {
+    color: var(--foreground);
+  }
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+@utility field {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--input);
+  border-radius: 12px;
+  background: var(--background);
+  padding: 10px 12px;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+.hero-wash {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--background) 96%, transparent) 0%,
+    color-mix(in oklab, var(--background) 75%, transparent) 50%,
+    color-mix(in oklab, var(--background) 15%, transparent) 100%
+  );
+}
+.assistant-position {
+  bottom: 24px;
+}
+.mobile-price-panel {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+@media (max-width: 767px) {
+  .assistant-position {
+    bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  body:has(.mobile-price-panel) .assistant-position {
+    bottom: calc(164px + env(safe-area-inset-bottom));
+  }
+  body:has(.mobile-price-panel) #main {
+    padding-bottom: 90px;
+  }
+  .hero-wash {
+    background: color-mix(in oklab, var(--background) 85%, transparent);
+  }
 }

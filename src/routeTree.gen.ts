@@ -11,8 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as QuoteRouteImport } from './routes/quote'
-import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as ServicesRouteImport } from './routes/services'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,14 +26,19 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuoteRoute = QuoteRouteImport.update({
   id: '/quote',
   path: '/quote',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScheduleRoute = ScheduleRouteImport.update({
-  id: '/schedule',
-  path: '/schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -44,38 +50,42 @@ const ServicesRoute = ServicesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/owner': typeof OwnerRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
-  '/schedule': typeof ScheduleRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/owner': typeof OwnerRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
-  '/schedule': typeof ScheduleRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/owner': typeof OwnerRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
-  '/schedule': typeof ScheduleRoute
   '/services': typeof ServicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/faq' | '/quote' | '/schedule' | '/services'
+  fullPaths: '/' | '/faq' | '/owner' | '/plans' | '/quote' | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/quote' | '/schedule' | '/services'
-  id: '__root__' | '/' | '/faq' | '/quote' | '/schedule' | '/services'
+  to: '/' | '/faq' | '/owner' | '/plans' | '/quote' | '/services'
+  id: '__root__' | '/' | '/faq' | '/owner' | '/plans' | '/quote' | '/services'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FaqRoute: typeof FaqRoute
+  OwnerRoute: typeof OwnerRoute
+  PlansRoute: typeof PlansRoute
   QuoteRoute: typeof QuoteRoute
-  ScheduleRoute: typeof ScheduleRoute
   ServicesRoute: typeof ServicesRoute
 }
 
@@ -95,18 +105,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quote': {
       id: '/quote'
       path: '/quote'
       fullPath: '/quote'
       preLoaderRoute: typeof QuoteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/schedule': {
-      id: '/schedule'
-      path: '/schedule'
-      fullPath: '/schedule'
-      preLoaderRoute: typeof ScheduleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -122,8 +139,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FaqRoute: FaqRoute,
+  OwnerRoute: OwnerRoute,
+  PlansRoute: PlansRoute,
   QuoteRoute: QuoteRoute,
-  ScheduleRoute: ScheduleRoute,
   ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport

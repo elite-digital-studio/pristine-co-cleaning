@@ -1,6 +1,6 @@
-# Improvements
-- [x] Alberta GST and consistent starting prices
-- [x] Sample trust badges, testimonials, and guarantee
-- [x] Quote-to-schedule handoff, temporary validated details, and confirmation total
-- [x] Fictional phone links and mobile bottom bar
-- [x] Tests and desktop/mobile flow verification
+# Instant quote refocus
+- [x] Update brand, palette, contact details and disclosures
+- [x] Replace scheduling with home calculator, plans and area check
+- [x] Add validated quote requests and session-only owner inbox
+- [x] Add scripted FAQ assistant and mobile price panel
+- [x] Test rules and verify desktop/mobile flows

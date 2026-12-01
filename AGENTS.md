@@ -30,9 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Scheduling details must remain in component state with no persistence, logging, URL serialization or submission; clear on confirmation/reset to keep the demo private.
-- Quote pricing lives only in src/lib/quote.ts (tested in src/test/quote.test.ts) so pages and copy share one source of truth.
-- Shared header/footer live in src/components/site/SiteLayout.tsx, wrapped around <Outlet /> in __root.tsx.
-- QuoteSummary renders calculator-derived totals on Quote and Schedule; both views must use the same pricing logic to prevent drift.
-- Schedule search params contain only non-personal quote options, normalized through src/lib/schedule.ts; details validation lives there separately to keep personal fields out of navigation.
-- TrustSection is shared by Home and Services with a compact mode so demo disclosures remain consistent.
+- Quote pricing lives only in src/lib/quote.ts with concrete rule tests so totals, plans and copy cannot drift.
+- Shared SiteLayout wraps Outlet in __root.tsx so navigation and disclosures are consistent.
+- LeadInboxProvider lives above SiteLayout and owns only React state; never persist, log, serialize or submit lead details so navigation preserves session leads without sending data.
+- Quote search params carry only non-personal options through quote-search.ts; contact validation lives in leads.ts to keep personal fields out of URLs.
+- QuoteSummary and home/plan prices derive from calculateQuote so every view uses the same GST and rates.
+- ServiceAreaCheck and the scripted FAQ assistant are browser-only interactions without network calls; shared rule modules keep validation testable.

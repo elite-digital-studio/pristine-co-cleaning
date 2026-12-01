@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LeadInboxProvider } from "../components/site/LeadInbox";
 import { SiteLayout } from "../components/site/SiteLayout";
 
 function NotFoundComponent() {
@@ -82,11 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pristine & Co. — Concept by Elite Digital Studio" },
-      { name: "description", content: "A fictional premium cleaning company website, designed as a portfolio demo." },
+      { title: "Pristine & Co. — Home cleaning" },
+      {
+        name: "description",
+        content: "Transparent home cleaning quotes for Edmonton, Sherwood Park and St. Albert.",
+      },
       { name: "author", content: "Elite Digital Studio" },
-      { property: "og:title", content: "Pristine & Co. — Concept by Elite Digital Studio" },
-      { property: "og:description", content: "A fictional premium cleaning company website, designed as a portfolio demo." },
+      { property: "og:title", content: "Pristine & Co. — Home cleaning" },
+      {
+        property: "og:description",
+        content: "Transparent home cleaning quotes for Edmonton, Sherwood Park and St. Albert.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -98,7 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -127,9 +137,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <SiteLayout>
-        <Outlet />
-      </SiteLayout>
+      <LeadInboxProvider>
+        <SiteLayout>
+          <Outlet />
+        </SiteLayout>
+      </LeadInboxProvider>
     </QueryClientProvider>
   );
 }
