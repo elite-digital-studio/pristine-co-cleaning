@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f5fd1"/><path d="M32 14l4.5 11.5L48 30l-11.5 4.5L32 46l-4.5-11.5L16 30l11.5-4.5z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pristine and Co.">
+  <rect width="64" height="64" rx="16" fill="#0f1b2d"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#d4b270" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M32 46C32 34 23 24 14 23c2 10 9 20 18 23Z" fill="#d4b270"/>
+  <path d="M32 46c0-14 10-24 20-26-2 12-9 22-20 26Z" fill="#f0d7a0"/>
+</svg>

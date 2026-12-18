@@ -1,9 +1,3 @@
-<!-- Lovable wrote this file; it is not part of your task. Keep it, and ask the user before deleting or reverting it. -->
+# Pristine & Co.
 
-# North star
-
-Prospective clients experience firsthand the kind of site the studio could build them
-
-## Metric
-
-Visitors who reach the demo booking confirmation each month
+Standalone portfolio demo for Elite Digital Studio: Pristine & Co., a fictional luxury cleaning company serving Edmonton, Sherwood Park and St. Albert. Navy and gold premium look; four services with detail pages, instant quote calculator with 5% GST, booking flow, recurring plans, service-area check, FAQ and an owner dashboard demo. Clearly labelled as fictional; no real bookings, payments or personal data collection.

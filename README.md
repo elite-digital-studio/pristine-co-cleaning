@@ -1,4 +1,4 @@
-# Elite Clean Quote Studio
+# Pristine & Co. — Cleaning demo
 
 Create standalone portfolio demo website Elite Clean Co. for Elite Digital Studio. Fresh blue and white premium cleaning company, polished responsive homepage, services, interactive quote calculator with transparent sample CAD rates, scheduling demo, FAQ, accessible navigation, validation and confirmation. Clearly label fictional concept, no real bookings/payments or personal data collection, no fake contact details or testimonials. Test mobile and all flows. Do not publish yet.
 

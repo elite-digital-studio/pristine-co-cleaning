@@ -30,9 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Quote pricing lives only in src/lib/quote.ts with concrete rule tests so totals, plans and copy cannot drift.
-- Shared SiteLayout wraps Outlet in __root.tsx so navigation and disclosures are consistent.
-- LeadInboxProvider lives above SiteLayout and owns only React state; never persist, log, serialize or submit lead details so navigation preserves session leads without sending data.
-- Quote search params carry only non-personal options through quote-search.ts; contact validation lives in leads.ts to keep personal fields out of URLs.
-- QuoteSummary and home/plan prices derive from calculateQuote so every view uses the same GST and rates.
-- ServiceAreaCheck and the scripted FAQ assistant are browser-only interactions without network calls; shared rule modules keep validation testable.
+- Stack: Vite + React 19 + wouter routing + Tailwind v4 with plain CSS in src/index.css. Not TanStack Start.
+- Pristine & Co. is a fictional Edmonton cleaning business: a portfolio demo by Elite Digital Studio. Keep the fictional-business disclosure bar and footer credit.
+- Pricing lives only in src/lib/quote.ts and src/lib/catalog.ts; every price display derives from them, including 5% GST.
+- Bookings and owner-dashboard data stay in the browser's sessionStorage only (src/lib/booking-store.ts, src/lib/owner-store.ts); never send, log or persist personal details anywhere else.
+- No real contact details, testimonials, payments or network calls.
