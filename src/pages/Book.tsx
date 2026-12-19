@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { sessionNotice, Meta, Shell } from '@/components/Shell';
+import { EstimatePrint } from '@/components/EstimatePrint';
 import { serviceOrder, servicesCatalog } from '@/lib/catalog';
 import {
   addDaysIso,
@@ -970,6 +971,7 @@ export function Book() {
             </strong>
             <small>CAD · incl. 5% GST · simulated demo</small>
           </div>
+          <EstimatePrint quote={quote} pricing={pricing} />
 
           <div className="assumption-box">
             <strong>Fictional Portfolio Demo</strong>

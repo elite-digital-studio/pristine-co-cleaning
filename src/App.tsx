@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type Reac
 import { Route, Switch, Link, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { ArrowDown, ArrowRight, Check, ChevronDown, Minus, Plus, Sparkles } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { EstimatePrint } from '@/components/EstimatePrint';
 import { sessionNotice, Meta, PageTitle, Shell } from '@/components/Shell';
 import { Book } from '@/pages/Book';
 import { Home } from '@/pages/Home';
@@ -521,6 +522,7 @@ function QuoteTool() {
             </strong>
             <small>CAD · incl. GST</small>
           </div>
+          <EstimatePrint quote={q} pricing={pricing} />
           <div className="assumption-box">
             <strong>How this estimate is modelled</strong>
             <p>
