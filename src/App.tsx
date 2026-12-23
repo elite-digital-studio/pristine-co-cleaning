@@ -9,6 +9,7 @@ import { Book } from '@/pages/Book';
 import { Home } from '@/pages/Home';
 import { todayIso } from '@/lib/booking-store';
 import { serviceOrder, servicesCatalog } from '@/lib/catalog';
+import { serviceFaqs } from '@/lib/faq';
 import {
   createSimulatedQuoteRequest,
   loadPricingSettings,
@@ -661,6 +662,7 @@ const faqItems = [
     'Are eco-minded or fragrance-free supplies available?',
     'The concept highlights eco-minded and fragrance-free supplies as an illustrative preference, but no products or real cleaning services are offered.',
   ],
+  ...serviceFaqs(),
 ];
 
 function FAQ() {

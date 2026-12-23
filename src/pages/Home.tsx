@@ -1,21 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'wouter';
-import {
-  ArrowRight,
-  Building2,
-  CalendarClock,
-  Home as HomeIcon,
-  Leaf,
-  MapPin,
-  Minus,
-  PackageOpen,
-  Plus,
-  ReceiptText,
-  Sparkles,
-} from 'lucide-react';
-import heroLuxury from '@/assets/hero-luxury-kitchen.jpg';
+import { ArrowRight, MapPin, Minus, Plus, Sparkles } from 'lucide-react';
+import heroLuxury from '@/assets/hero-luxury-kitchen.webp';
+import { HeroTrust, HomeFaq, HowItWorks, Results, ServiceShowcase, Testimonials } from '@/components/HomeSections';
 import { Meta, Shell } from '@/components/Shell';
-import { edmontonAreas, serviceOrder, servicesCatalog } from '@/lib/catalog';
+import { edmontonAreas } from '@/lib/catalog';
 import { loadPricingSettings } from '@/lib/owner-store';
 import {
   calculateQuote,
@@ -26,15 +15,7 @@ import {
   quoteParams,
   wholeDollar,
   type Quote,
-  type Service,
 } from '@/lib/quote';
-
-const cardIcons: Record<Service, typeof HomeIcon> = {
-  standard: HomeIcon,
-  commercial: Building2,
-  'move-out': PackageOpen,
-  deep: Sparkles,
-};
 
 export function Home() {
   const [postal, setPostal] = useState('');
@@ -59,8 +40,8 @@ export function Home() {
   return (
     <Shell>
       <Meta
-        title="Edmonton residential & commercial cleaning concept"
-        description="Explore Pristine & Co., a fictional Edmonton, Alberta cleaning concept with residential, commercial, move-in/out, and deep cleaning options and illustrative pricing."
+        title="Edmonton House Cleaning with Instant Quotes"
+        description="Pristine & Co. is a fictional Edmonton cleaning concept: instant online quotes for regular, deep, move-out and Airbnb turnover cleans, with 5% GST shown upfront."
       />
 
       <section className="cinematic-hero">
@@ -79,43 +60,30 @@ export function Home() {
           <div className="cinematic-hero-copy">
             <p className="eyebrow eyebrow-gold">Edmonton · Sherwood Park · St. Albert</p>
             <h1 className="serif">
-              A cleaner home.
+              A spotless home,
               <br />
-              <em>A clearer mind.</em>
+              <em>without lifting a finger.</em>
             </h1>
             <p className="cinematic-hero-lede">
-              Reliable, detail-focused cleaning for homes and businesses in Edmonton, Alberta and surrounding areas.
+              See your price in seconds, pick a time, and come home to a house that’s already done. Detail-focused cleaning for Edmonton-area homes.
             </p>
             <div className="hero-actions">
               <Link
                 className="btn btn-gold focus-ring"
+                href={`/quote?${quoteParams(previewQuote)}`}
+                data-testid="hero-quote-cta"
+              >
+                Get an Instant Quote <ArrowRight size={17} />
+              </Link>
+              <Link
+                className="btn btn-outline-gold focus-ring"
                 href={`/book?${quoteParams(previewQuote)}`}
                 data-testid="hero-book-cta"
               >
                 Book a Cleaning <ArrowRight size={17} />
               </Link>
-              <Link
-                className="btn btn-outline-gold focus-ring"
-                href={`/quote?${quoteParams(previewQuote)}`}
-                data-testid="hero-quote-cta"
-              >
-                Get a Free Quote <ArrowRight size={17} />
-              </Link>
             </div>
-            <ul className="hero-pillars" aria-label="Concept highlights">
-              <li>
-                <ReceiptText size={16} aria-hidden="true" />
-                <span>Clear Upfront Pricing</span>
-              </li>
-              <li>
-                <Leaf size={16} aria-hidden="true" />
-                <span>Eco-Minded Supplies</span>
-              </li>
-              <li>
-                <CalendarClock size={16} aria-hidden="true" />
-                <span>Flexible Scheduling &amp; Recurring Plans</span>
-              </li>
-            </ul>
+            <HeroTrust />
           </div>
         </div>
 
@@ -135,48 +103,9 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section page-wrap services-editorial">
-        <div className="editorial-heading">
-          <p className="eyebrow eyebrow-lined">Our Cleaning Services</p>
-          <h2 className="serif">Tailored Cleaning for Every Space.</h2>
-          <p>
-            From busy Edmonton households to client-facing workplaces, choose the clean that fits your space.
-          </p>
-        </div>
+      <ServiceShowcase pricing={pricing} />
 
-        <div className="service-grid-four">
-          {serviceOrder.map((id) => {
-            const s = servicesCatalog[id];
-            const Icon = cardIcons[id];
-            return (
-              <article className="editorial-service-card" key={id}>
-                <Link
-                  href={`/services/${id}`}
-                  className="editorial-card-link focus-ring"
-                  data-testid={`service-card-${id}`}
-                >
-                  <img src={s.photo} alt={s.alt} width="1024" height="1024" loading="lazy" />
-                  <div className="editorial-card-scrim" />
-                  <span className="card-number">{s.number}</span>
-                  <span className="card-price-pill">From {wholeDollar(pricing.serviceBases[id])}</span>
-                  <div className="editorial-card-body">
-                    <div className="editorial-card-title-row">
-                      <span className="editorial-card-icon" aria-hidden="true">
-                        <Icon size={16} />
-                      </span>
-                      <h3 className="serif">{s.title}</h3>
-                    </div>
-                    <p>{s.cardCopy}</p>
-                    <span className="editorial-card-arrow" aria-hidden="true">
-                      <ArrowRight size={16} />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      <HowItWorks />
 
       <section className="navy-concept-strip" aria-label="Edmonton demo service area summary">
         <div className="page-wrap navy-strip-inner">
@@ -307,6 +236,8 @@ export function Home() {
         </div>
       </section>
 
+      <Results />
+
       <section className="section page-wrap cadence">
         <div className="cadence-copy">
           <p className="eyebrow">Recurring plans</p>
@@ -344,6 +275,10 @@ export function Home() {
           })}
         </div>
       </section>
+
+      <Testimonials />
+
+      <HomeFaq pricing={pricing} />
 
       <section id="service-area" className="area-section">
         <div className="page-wrap area-grid">
@@ -399,11 +334,11 @@ export function Home() {
           in 30 seconds.
         </h2>
         <div className="last-cta-actions">
-          <Link href="/book" className="btn btn-gold focus-ring">
-            Book a Cleaning <ArrowRight size={16} />
+          <Link href="/quote" className="btn btn-gold focus-ring">
+            Get an Instant Quote <ArrowRight size={16} />
           </Link>
-          <Link href="/quote" className="btn btn-navy focus-ring">
-            Get a Free Quote <ArrowRight size={16} />
+          <Link href="/book" className="btn btn-navy focus-ring">
+            Book a Cleaning <ArrowRight size={16} />
           </Link>
         </div>
       </section>

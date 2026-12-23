@@ -1,7 +1,7 @@
-import standardPhoto from '@/assets/standard-clean.jpg';
-import commercialPhoto from '@/assets/commercial-clean.jpg';
-import movePhoto from '@/assets/move-out.jpg';
-import deepPhoto from '@/assets/deep-clean.jpg';
+import standardPhoto from '@/assets/standard-clean.webp';
+import commercialPhoto from '@/assets/commercial-clean.webp';
+import movePhoto from '@/assets/move-out.webp';
+import deepPhoto from '@/assets/deep-clean.webp';
 import { serviceMultipliers, type Service } from './quote';
 
 export type ServiceMeta = {

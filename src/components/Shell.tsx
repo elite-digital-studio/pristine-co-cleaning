@@ -58,7 +58,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const nav = [
     { href: '/', label: 'Home' },
     { href: '/services', label: 'Services' },
-    { href: '/quote', label: 'Pricing' },
+    { href: '/book', label: 'Book' },
     { href: '/faq', label: 'FAQ' },
     { href: '/owner-preview', label: 'See the owner view' },
   ];
@@ -114,15 +114,16 @@ export function Shell({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
+          </nav>
+          <div className="header-actions">
             <Link
-              href="/book"
+              href="/quote"
               className="btn btn-gold nav-cta focus-ring"
               onClick={() => setOpen(false)}
               data-testid="nav-quote-cta"
             >
-              Book Now <ArrowRight size={15} />
+              Get a Quote <ArrowRight size={15} />
             </Link>
-          </nav>
           <button
             type="button"
             className="menu-toggle focus-ring"
@@ -134,6 +135,7 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             {open ? <X /> : <Menu />}
           </button>
+          </div>
         </div>
       </header>
       <main id="main">{children}</main>
